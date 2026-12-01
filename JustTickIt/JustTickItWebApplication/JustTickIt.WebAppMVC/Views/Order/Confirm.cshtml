@@ -1,0 +1,20 @@
+﻿
+@{
+    ViewData["Title"] = "Ordrebekræftelse";
+}
+<h2> Bekræft ordre</h2>
+
+<h4> Vælg betalingsmetode</h4>
+<br />
+@* Alle knapperne poster, der er ikke forskel på deres effekt
+
+*@
+<form method="post" asp-action="ConfirmPost">
+  
+    <button type="submit" class="btn btn-primary">MobilePay</button>
+    <button type="submit" class="btn btn-dark">ApplePay</button>
+    <button type="submit" class="btn btn-warning">Visa</button>
+    </form>
+    <br />
+    <div>(mock-betaling hvorefter ordren og tickets bliver gemt i databasen)
+    </div>

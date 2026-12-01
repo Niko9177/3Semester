@@ -1,0 +1,44 @@
+﻿@model List<PerformanceViewModel>
+
+@{
+    ViewData["Title"] = "Forestillinger";
+    var perf = ViewBag.Performance;
+}
+<form asp-controller="Order" asp-action="SelectPerformance" method="post">
+</form>
+
+
+<div class="text-center">
+    <h1 class="display-4">Velkommen til JustTickIt</h1>
+    
+</div>
+
+<h2>Vælg en forestilling</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Titel</th>
+            <th>Beskrivelse</th>
+            <th>Pris</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @* finder alle performances med "PerformanceViewModel" *@
+@foreach (var performance in Model)
+{
+            <tr>
+                <td>@performance.Title</td>
+                <td>@performance.Description</td>
+                <td><b>@performance.BasisPrice kr</b></td>
+                <td>
+                    <form asp-controller="Order" asp-action="SelectPerformance" method="post">
+                        <input type="hidden" name="performanceId" value="@performance.PerformanceId" />
+                        <button type="submit" class="btn btn-primary">Bestil billet</button>
+                    </form>
+                </td>
+            </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,14 @@
+﻿@model int
+@{
+    ViewData["Title"] = "Ordrebekræftelse";
+}
+
+<h2>Tak for din ordre!</h2>
+<p>Orden er gennemført. Dit ordrenummer: @Model</p>
+
+<script>
+    window.onload = function () {
+        @* Order Id der blev retuneret af succesfuld database gemning vises som int *@
+        alert("Tak for din ordre! Dit ordreId er: @Model");
+    }
+</script>

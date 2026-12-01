@@ -1,0 +1,21 @@
+﻿@if (TempData["ErrorMessage"] != null)
+{
+    <script>
+        alert('@TempData["ErrorMessage"]');
+    </script>
+}
+@model JustTickIt.WebAppMVC.Views.Home.IndexModel
+@{
+    <h1>Velkommen til JustTickIt</h1>
+
+    <a asp-controller="Order" asp-action="SelectCustomer" class="btn btn-primary">
+        Start Bestilling
+    </a>
+
+    <a asp-controller="Admin" asp-action="Login" class="btn btn-danger">
+        Login as Admin (JWT Test)
+    </a>
+
+
+
+}

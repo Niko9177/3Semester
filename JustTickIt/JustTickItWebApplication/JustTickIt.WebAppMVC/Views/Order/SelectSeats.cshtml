@@ -1,0 +1,308 @@
+﻿@model SeatSelectViewModel
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+
+}
+@{
+    ViewData["Title"] = "Vælg sæde";
+}
+    <div class="container-fluid">
+    <div class="row vh-100">
+
+        <div class="col-6 border-end p-4">
+            <h3>Vælg sæde</h3>
+            <div class="section" data-section="1">
+
+                @* finder alle sektioner (A, B & C.) *@
+                @foreach (var section in Model.Sections)
+                {
+                    @* Viser den korrekte sektion type og price modifier *@
+                    <h4>Sektion @(section.SectionType) (@(section.Surcharge) x Pris)</h4>
+
+                    @* Looper igennem sæder der er i sin sektion *@
+                    @foreach (var seat in Model.Seats.Where(s => s.SectionId == section.Id))
+                    {
+                        @* Hvert sæde vises som klikbar knap *@
+                        <a href="#" class="seat" data-seat="@seat.SeatNo">
+
+                            @* Viser sæderne ligesom A1, B2, B3 osv. *@
+                            @(section.SectionType)@seat.SeatNo
+                        </a>
+                    }
+                }
+            </div>
+
+            @* Viser overblik over mulige sæde statuser *@
+            <br>
+            <div class="legend">
+                <div class="legend-item">
+                    <span class="box occupied"></span>
+                    <span>Optaget</span>
+                </div>
+
+                <div class="legend-item">
+                    <span class="box available"></span>
+                    <span>Ledig</span>
+                </div>
+
+                <div class="legend-item">
+                    <span class="box unavailable"></span>
+                    <span>Utilgængelig</span>
+                </div>
+
+                <div class="legend-item">
+                    <span class="box selected"></span>
+                    <span>Markerede</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-6 p-4">
+            <h3>Valgte sæder</h3>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Sæde</th>
+                        <th>Sektion</th>
+                        <th>pris</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="selectedSeatsTable"></tbody>
+
+            </table>
+            <br />
+            <form id="seatForm" asp-controller="Order" asp-action="SelectSeats" method="post" onsubmit=" return validateSeatSelection()">
+                <input type="hidden" id="seatInput" name="seatNos" />
+                <input type="hidden" name="PerformanceItemId" value="@Model.PerformanceItemId"/>
+                <button type="submit" class="btn btn-success">Fortsæt</button>
+            </form>
+        </div>
+
+    </div>
+</div>
+<script>
+    function validateSeatSelection() {
+        if (selectedSeats.length === 0) {
+            alert("Hov! Vælg mindst et sæde før du kan fortsætte.");
+            return false;
+        }
+        //sæt hidden input til JSON og tillad submit
+       document.getElementById("seatInput").value = JSON.stringify(selectedSeats);
+        return true;
+    }
+</script>
+
+<script>
+    // Algoritme der validerer om valgte sæder ligger i en sammenhængende alle sæder skal være efter hinanden
+    function isValidSelection(markedSeats) 
+    {
+        // Hvis der ikke er valgt nogle sæder = OK og sorterer sæderne i stigende rækkefølge
+        if (markedSeats.length === 0) return true;
+        markedSeats.sort((a, b) => a - b);
+
+        // Gennemgår listen én efter én
+        for (let i = 1; i < markedSeats.length; i++) 
+        {
+            // Tjekker om nuværende sæde er præcis +1 fra forrige
+            if (markedSeats[i] !== markedSeats[i - 1] + 1) 
+            {
+                return false;
+            }
+        }
+        // Hvis alle fine = gyldig selection
+        return true;
+    }
+</script>
+
+<script>
+
+        function updateSelectedSeatsTable() {
+        const tableBody = document.getElementById("selectedSeatsTable");
+        tableBody.innerHTML = "";
+
+        // Variabel til at holde totalpris
+        let total = 0;
+
+        // Går igennem alle valgte sæder i form af en array
+        selectedSeats.forEach(seatId => {
+            const seatData = seatsFromApi.find(s => s.seatNo === seatId);
+
+            // Finder seat objektet fra API data
+            if (!seatData) return;
+
+            // Lægger prisen til total variablen
+            total += seatData.price;
+
+            // Bruges til at generere HTML dynamisk
+            const row = `
+                <tr>
+                    <td>${seatData.seatNo}</td>
+                    <td>${seatData.sectionId}</td>
+                    <td>${seatData.price} DKK</td>
+                </tr>
+            `;
+
+            tableBody.innerHTML += row;
+        });
+
+        // Til sidst tilføjes total række nederst der har den samlede pris fra alle markerede sæder
+        tableBody.innerHTML += `
+            <tr>
+                <th colspan="2">Total</th>
+                <th>${total} DKK</th>
+            </tr>
+        `;
+    }
+
+</script>
+
+<script>
+    //select sæde valg + tilgængeligheds script
+    
+    // note! Edge case (fjerne midtersæde) tjek er ikke implementet:
+    // fx: 1,2,3 -> fjern 2 -> 1 + 3 muligt.
+    const seatsFromApi = @Html.Raw(Json.Serialize(Model.Seats))
+
+    // Forkortet array der holder styr på valgte sæder i hele SelectSeats viduet
+    let selectedSeats = [];
+
+    document.addEventListener("DOMContentLoaded", () => 
+    {
+        // Henter alle seat elements fra HTML
+
+        const seats = document.querySelectorAll('.seat');
+        // Loop gennem alle sæder
+        seats.forEach(seat => 
+            {
+            const seatId = parseInt(seat.dataset.seat);
+            const seatData = seatsFromApi.find(s => s.seatNo === seatId);
+            
+            // Hvis sædet ikke findes → markér som utilgængeligt
+            if (!seatData) 
+            {
+                seat.classList.add('unavailable'); 
+            } 
+            // Hvis sædet findes men er optaget
+            else if(!seatData.available){
+                seat.classList.add('occupied')
+            }
+
+            else 
+            {
+                // Sædet er tilgængeligt
+                seat.classList.add('available');
+
+                // Event listener (click handler)
+                seat.addEventListener('click', function (e) 
+                {
+                    e.preventDefault();
+
+                    // Hvis sædet allerede er valgt → fjern det (toggle adfærd)
+                    if (selectedSeats.includes(seatId)) 
+                    {
+                        // Fjerner fra array
+                        selectedSeats = selectedSeats.filter(s => s !== seatId);
+
+                        // Fjerner markering på UI
+                        this.classList.remove('selected');
+                    } 
+                    else 
+                    {
+                        // Tilføj sædet til listen
+                        selectedSeats.push(seatId);
+
+                        // Valider om sæderne er sammenhængende med "isValidSelection" scriptet
+                        if (!isValidSelection(selectedSeats)) 
+                        {
+                            selectedSeats.pop();
+                            alert("Seats must be next to each other!");
+                            return;
+                        }
+
+                        // Tilføjer markering på UI
+                        this.classList.add('selected');
+                    }
+                    // Opdaterer tabel med valgte sæder
+                    updateSelectedSeatsTable();
+                });
+            }
+        });
+        console.log(seatsFromApi);
+
+    });
+        // Når form sendes (submit)
+        document.getElementById("seatForm").addEventListener("submit", function () {
+
+        // Konverter array til en komme sepereret string f.eks: [1,2,3] til "1,2,3"
+        document.getElementById("seatInput").value = selectedSeats.join(",");
+
+    });
+       
+
+</script>
+
+@* Style til pagen, seat-knap designet og deres forskellige tilgængelighedsstatuser *@
+<style>
+    .seat {
+        display: inline-block;
+        margin: 5px;
+        padding: 10px;
+        border: 1px solid black;
+        cursor: pointer;
+        color: black;
+        font-weight: bold;
+    }
+
+        .seat.occupied {
+            background-color: lightgrey;
+        cursor: not-allowed;
+        pointer-events: none; 
+}
+
+    .legend {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+    }
+
+    .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .box {
+        width: 20px;
+        height: 20px;
+        border: 1px solid black;
+        display: inline-block;
+    }
+
+    .occupied {
+        background-color: lightgrey;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+
+    .unavailable {
+        background-color: darkred;
+        color: black;
+
+    }
+
+    .available {
+        background-color: white;
+        color: black;
+    }
+
+    .selected {
+        background-color: darkgoldenrod;
+        color: black;
+
+    }
+</style>

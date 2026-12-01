@@ -1,0 +1,35 @@
+﻿@model JustTickIt.WebAppMVC.Models.SelectCustomerViewModel
+@{
+    ViewData["Title"] = "Vælg kunde";
+}
+
+<h1>Velkommen til JustTickIt</h1>
+
+@* Form der sender den valgte kunde til Order controller *@
+<form asp-controller="Order" asp-action="SelectCustomer" method="post" onsubmit="return validateCustomerSelection()">
+
+    <label for="SelectedCustomerId">Vælg Customer:</label>
+
+    @* Dropdown liste med kunder *@
+    <select asp-for="SelectedCustomerId"
+            asp-items="@(new SelectList(Model.Customers, "Id", "Name"))">
+
+        <option value="">Vælg Kunde</option>
+    </select>
+
+    <br />
+    <p> </p>
+    <button type="submit" class="btn btn-primary">Vælg Kunde</button>
+</form>
+<script>
+    function validateCustomerSelection() {
+        const selected = document.getElementById("SelectedCustomerId").value;
+
+        // Hvis ingen kunde er valgt
+        if (!selected) {
+            alert("Hov! Vælg en kunde før du kan fortsætte.");
+            return false; 
+        }
+        return true; 
+    }
+</script>

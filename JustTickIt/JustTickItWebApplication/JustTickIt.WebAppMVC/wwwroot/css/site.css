@@ -1,0 +1,116 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+:root {
+    :root {
+        --bs-body-bg: white;
+        --bs-body-color: #2B0F14; /* mørk bordeaux-sort, meget læsbar */
+        --bs-primary: #800020; /* bordeaux */
+        --bs-secondary: #D4AF37; /* guld */
+        --bs-dark: #181818; /* mørk grå/sort */
+    }
+}
+
+/* Baggrund og tekst */
+body {
+    background-color: var(--bs-body-bg) !important;
+    color: var(--bs-body-color) !important;
+}
+
+/* Navbar */
+.navbar {
+    background-color: var(--bs-primary) !important;
+    color: #F8F4E3 !important;
+}
+
+    .navbar .nav-link,
+    .navbar-brand {
+        color: #F8F4E3 !important;
+    }
+
+        .navbar .nav-link:hover {
+            color: var(--bs-secondary) !important; /* guld hover */
+        }
+
+/* Footer */
+footer {
+    background-color: var(--bs-dark);
+    color: #F8F4E3;
+    text-align: center;
+}
+
+/* Knapper */
+.btn-primary {
+    background-color: var(--bs-primary) !important;
+    border-color: var(--bs-primary) !important;
+    color: #F8F4E3 !important;
+}
+
+    .btn-primary:hover {
+        background-color: #a00028 !important; 
+    }
+
+.btn-secondary {
+    background-color: var(--bs-secondary) !important;
+    border-color: var(--bs-secondary) !important;
+    color: #000 !important;
+}
+
+/* Cards */
+.card {
+    background-color: #181818; 
+    border: 1px solid #3a3a3a;
+    color: var(--bs-body-color);
+}
+
+.card-header {
+    background-color: #800020;
+    color: #F8F4E3;
+}
+
+/* Links */
+a {
+    color: var(--bs-secondary);
+}
+
+    a:hover {
+        color: #f5d97c; 
+    }
+.btn-success {
+    background-color: var(--bs-primary) !important;
+    border-color: var(--bs-primary) !important;
+    color: #F8F4E3 !important;
+}
+
+    .btn-success:hover {
+        background-color: #a00028 !important;
+    }

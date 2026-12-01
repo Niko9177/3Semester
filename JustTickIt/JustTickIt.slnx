@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="JustTickIt.DataAccess.Test/JustTickIt.DataAccess.Test.csproj" Id="4f933e56-de11-4755-8dc5-3f45ce566196" />
+  <Project Path="JustTickIt.DataAccess/JustTickIt.DataAccess.csproj" />
+  <Project Path="RestService/JustTickIt.RestService.csproj" Id="789cb0ff-2987-4069-946c-6ae05d8f70fd" />
+</Solution>
+

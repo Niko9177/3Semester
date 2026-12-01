@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="JustTickIt.WebAppMVC/JustTickIt.WebAppMVC.csproj" />
+  <Project Path="WebAppTesting/JustTickIt.WebAppTesting.csproj" Id="560dde2c-8c27-495a-902b-57a724a05114" />
+</Solution>

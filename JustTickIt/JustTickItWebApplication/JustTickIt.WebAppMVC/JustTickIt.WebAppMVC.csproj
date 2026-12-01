@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Views\Customer\**" />
+    <Compile Remove="Views\Performance\**" />
+    <Compile Remove="Views\Seat\**" />
+    <Content Remove="Views\Customer\**" />
+    <Content Remove="Views\Performance\**" />
+    <Content Remove="Views\Seat\**" />
+    <EmbeddedResource Remove="Views\Customer\**" />
+    <EmbeddedResource Remove="Views\Performance\**" />
+    <EmbeddedResource Remove="Views\Seat\**" />
+    <None Remove="Views\Customer\**" />
+    <None Remove="Views\Performance\**" />
+    <None Remove="Views\Seat\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.7" />
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="10.0.2" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+  </ItemGroup>
+
+</Project>
